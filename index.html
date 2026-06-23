@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حفظيات الطبيعيات | مراجعة نهائية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B111D;
+    --surface:#131B2C;
+    --surface-2:#1A2436;
+    --surface-3:#212C42;
+    --border:#27324A;
+    --border-soft:#1E2839;
+    --text:#EFF2F6;
+    --text-muted:#8E9BB0;
+    --text-faint:#5A6680;
+    --hot:#FF6B4A;
+    --cyan:#46DFC0;
+    --good:#34D399;
+    --radius-lg:20px;
+    --radius:14px;
+    --radius-sm:9px;
+    --shadow:0 14px 34px -10px rgba(0,0,0,.5);
+    --font-display:'Changa',sans-serif;
+    --font-body:'IBM Plex Sans Arabic',sans-serif;
+    --font-mono:'IBM Plex Mono',monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.65;
+    position:relative;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+
+  /* خلفية شبكية خافتة - بلوبرنت دائرة كهربائية */
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size:38px 38px;
+    pointer-events:none;
+    z-index:0;
+    mask-image:radial-gradient(circle at 50% 0%, black, transparent 75%);
+  }
+
+  ::-webkit-scrollbar{width:8px; height:8px;}
+  ::-webkit-scrollbar-thumb{background:var(--surface-3); border-radius:10px;}
+  ::selection{background:var(--cyan); color:#04130F;}
+
+  *:focus-visible{outline:2px solid var(--cyan); outline-offset:3px; border-radius:6px;}
+
+  a{color:inherit;}
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px;}
+
+  /* ===== الهيدر اللاصق ===== */
+  header.top{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,17,29,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .top-inner{
+    display:flex; align-items:center; gap:16px;
+    padding:12px 20px;
+    max-width:1080px; margin:0 auto;
+  }
+  .brand{display:flex; align-items:center; gap:10px; flex-shrink:0;}
+  .brand .mark{
+    width:38px; height:38px; border-radius:10px;
+    background:linear-gradient(155deg, var(--cyan), #1a8f78);
+    display:flex; align-items:center; justify-content:center;
+    font-size:18px; box-shadow:0 4px 14px -4px rgba(70,223,192,.6);
+  }
+  .brand .name{font-family:var(--font-display); font-weight:700; font-size:15px; letter-spacing:.2px;}
+  .brand .name small{display:block; font-family:var(--font-body); font-weight:400; font-size:11px; color:var(--text-muted);}
+
+  .progress-zone{flex:1; min-width:0;}
+  .progress-meta{display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted); font-family:var(--font-mono); margin-bottom:5px;}
+  .progress-track{height:6px; border-radius:99px; background:var(--surface-3); overflow:hidden;}
+  .progress-fill{height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg, var(--cyan), #2bb89a); transition:width .5s ease;}
+
+  .top-actions{display:flex; gap:8px; flex-shrink:0;}
+  .icon-btn{
+    border:1px solid var(--border); background:var(--surface-2); color:var(--text);
+    border-radius:10px; padding:8px 12px; font-size:12px; cursor:pointer;
+    font-family:var(--font-body); display:flex; align-items:center; gap:6px;
+    transition:.2s border-color, .2s background, .2s transform;
+    white-space:nowrap;
+  }
+  .icon-btn:hover{border-color:var(--cyan); background:var(--surface-3); transform:translateY(-1px);}
+  .icon-btn:active{transform:translateY(0);}
+
+  /* شرائح التنقل بين الفصول */
+  nav.chips{
+    display:flex; gap:8px; overflow-x:auto; padding:10px 20px 14px;
+    max-width:1080px; margin:0 auto;
+    scrollbar-width:none;
+  }
+  nav.chips::-webkit-scrollbar{display:none;}
+  .chip{
+    flex-shrink:0; display:flex; align-items:center; gap:6px;
+    padding:7px 14px; border-radius:99px; border:1px solid var(--border);
+    background:var(--surface); font-size:12.5px; color:var(--text-muted);
+    cursor:pointer; transition:.2s all; font-family:var(--font-body);
+  }
+  .chip:hover{color:var(--text); border-color:var(--chip-accent, var(--cyan));}
+  .chip .dot{width:6px; height:6px; border-radius:50%; background:var(--chip-accent, var(--cyan));}
+
+  /* ===== الهيرو ===== */
+  .hero{
+    position:relative; overflow:hidden;
+    padding:54px 20px 30px;
+    border-bottom:1px solid var(--border-soft);
+  }
+  .radar{
+    position:absolute; top:-180px; left:-120px;
+    width:480px; height:480px; border-radius:50%;
+    background:conic-gradient(from 90deg, rgba(70,223,192,.45), transparent 55deg);
+    opacity:.5; filter:blur(2px);
+    animation:spin 9s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .hero-inner{position:relative; z-index:2; max-width:1080px; margin:0 auto;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--font-mono); font-size:11.5px; color:var(--cyan);
+    background:rgba(70,223,192,.08); border:1px solid rgba(70,223,192,.25);
+    padding:5px 12px; border-radius:99px; margin-bottom:18px;
+  }
+  h1{
+    font-family:var(--font-display); font-weight:800;
+    font-size:clamp(28px, 5vw, 42px); margin:0 0 10px; letter-spacing:.2px;
+  }
+  h1 span{color:var(--cyan);}
+  .hero p.lead{color:var(--text-muted); font-size:15px; max-width:560px; margin:0 0 22px;}
+
+  .howto{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:12px; margin-top:8px;
+  }
+  .howto .item{
+    background:var(--surface); border:1px solid var(--border-soft); border-radius:var(--radius);
+    padding:14px 16px; font-size:13px; color:var(--text-muted);
+    display:flex; gap:10px; align-items:flex-start;
+  }
+  .howto .item b{display:block; color:var(--text); font-size:13.5px; margin-bottom:2px; font-weight:600;}
+  .howto .num{
+    font-family:var(--font-mono); font-size:12px; color:var(--cyan);
+    border:1px solid var(--border); border-radius:7px; width:22px; height:22px;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+
+  /* ===== الفصول (أكورديون) ===== */
+  main{padding:30px 0 10px;}
+  .chapter{
+    --accent:#46DFC0;
+    margin:16px 0; border:1px solid var(--border-soft); border-radius:var(--radius-lg);
+    background:linear-gradient(180deg, var(--surface), var(--surface) 60%, #101727);
+    overflow:hidden; scroll-margin-top:140px;
+  }
+  .chapter-header{
+    width:100%; display:flex; align-items:center; gap:14px;
+    padding:18px 20px; background:transparent; border:none; cursor:pointer;
+    color:var(--text); text-align:right; font-family:var(--font-body);
+  }
+  .ch-badge{
+    width:42px; height:42px; border-radius:12px; flex-shrink:0;
+    background:color-mix(in srgb, var(--accent) 18%, var(--surface-2));
+    border:1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    color:var(--accent); font-family:var(--font-mono); font-weight:600; font-size:16px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .ch-icon{font-size:20px; width:36px; text-align:center; flex-shrink:0;}
+  .ch-titles{flex:1; min-width:0;}
+  .ch-titles .t{font-family:var(--font-display); font-weight:700; font-size:17px;}
+  .ch-titles .m{font-size:12px; color:var(--text-muted); margin-top:3px; display:flex; gap:10px; flex-wrap:wrap;}
+  .ch-titles .m .hot-tag{color:var(--hot);}
+  .ch-progress-pill{
+    font-family:var(--font-mono); font-size:12px; color:var(--text-muted);
+    border:1px solid var(--border); border-radius:99px; padding:4px 10px; flex-shrink:0;
+  }
+  .chevron{flex-shrink:0; transition:transform .3s; color:var(--text-muted);}
+  .chapter-header[aria-expanded="true"] .chevron{transform:rotate(180deg);}
+
+  .chapter-panel{padding:0 20px 26px;}
+  .group-label{
+    font-family:var(--font-mono); font-size:12px; color:var(--accent);
+    margin:18px 2px 12px; display:flex; align-items:center; gap:10px;
+  }
+  .group-label::after{content:''; flex:1; height:1px; background:var(--border-soft);}
+
+  .cards-grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr));
+    gap:14px;
+  }
+
+  /* ===== بطاقات القلب ===== */
+  .flip-card{
+    perspective:1300px; height:178px; cursor:pointer;
+    border-radius:var(--radius);
+  }
+  .flip-card-inner{
+    position:relative; width:100%; height:100%;
+    transition:transform .55s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d;
+  }
+  .flip-card.flipped .flip-card-inner{transform:rotateY(180deg);}
+  .face{
+    position:absolute; inset:0; backface-visibility:hidden;
+    border-radius:var(--radius); border:1px solid var(--border);
+    padding:14px 15px; display:flex; flex-direction:column;
+    overflow-y:auto;
+  }
+  .face.front{
+    background:var(--surface-2);
+    border-top:3px solid var(--accent);
+  }
+  .face.back{
+    background:var(--surface-3); transform:rotateY(180deg);
+    border-top:3px solid var(--accent);
+  }
+  .face .label{
+    font-family:var(--font-mono); font-size:10.5px; letter-spacing:.5px;
+    color:var(--text-faint); text-transform:uppercase; margin-bottom:8px;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .face .txt{font-size:14px; color:var(--text); margin:0; flex:1;}
+  .face.front .txt{font-weight:600; font-size:15px;}
+  .hint{
+    margin-top:8px; font-size:11px; color:var(--text-faint);
+    display:flex; align-items:center; gap:5px;
+  }
+  .hot-badge{
+    font-size:10.5px; background:rgba(255,107,74,.12); color:var(--hot);
+    border:1px solid rgba(255,107,74,.35); border-radius:99px; padding:2px 8px;
+    font-family:var(--font-mono);
+  }
+  .mark-done{
+    margin-top:10px; align-self:flex-start;
+    border:1px solid var(--border); background:var(--surface-2); color:var(--text-muted);
+    font-family:var(--font-mono); font-size:11px; padding:5px 11px; border-radius:99px;
+    cursor:pointer; transition:.2s all;
+  }
+  .mark-done:hover{border-color:var(--good); color:var(--good);}
+  .flip-card.done .mark-done{background:rgba(52,211,153,.12); border-color:var(--good); color:var(--good);}
+  .flip-card.done .face{box-shadow:inset 0 0 0 1px var(--good);}
+
+  /* خط مسح الرادار عند الكشف */
+  .face.back::after{
+    content:''; position:absolute; right:0; left:0; height:2px; top:0;
+    background:linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity:0; pointer-events:none;
+  }
+  .flip-card.flipped .face.back::after{
+    animation:scan .85s ease-out;
+  }
+  @keyframes scan{
+    0%{top:0; opacity:0;}
+    12%{opacity:1;}
+    100%{top:96%; opacity:0;}
+  }
+
+  /* ===== لائحة أهم النقاط ===== */
+  .priority{
+    margin:38px 0; border-radius:var(--radius-lg);
+    border:1px solid rgba(255,107,74,.3);
+    background:linear-gradient(160deg, rgba(255,107,74,.08), var(--surface));
+    padding:26px 24px;
+  }
+  .priority h2{
+    font-family:var(--font-display); font-size:21px; margin:0 0 4px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .priority p.sub{color:var(--text-muted); font-size:13px; margin:0 0 18px;}
+  .priority ol{list-style:none; margin:0; padding:0; display:grid; gap:10px;}
+  .priority li{
+    display:flex; gap:12px; align-items:flex-start;
+    background:var(--surface-2); border:1px solid var(--border-soft);
+    border-radius:var(--radius-sm); padding:11px 14px; font-size:13.5px;
+  }
+  .priority li .n{
+    font-family:var(--font-mono); color:var(--hot); font-weight:600; flex-shrink:0;
+    width:22px;
+  }
+
+  footer{
+    text-align:center; padding:30px 20px 50px; color:var(--text-faint); font-size:12.5px;
+  }
+  footer b{color:var(--text-muted);}
+
+  .celebrate{
+    display:none; position:fixed; bottom:22px; left:50%; transform:translateX(-50%);
+    background:var(--good); color:#06281C; font-weight:600; font-size:13px;
+    padding:10px 20px; border-radius:99px; box-shadow:0 10px 30px -8px rgba(0,0,0,.5);
+    z-index:99; font-family:var(--font-body);
+  }
+
+  @media (max-width:640px){
+    .top-actions .label{display:none;}
+    .hero{padding:40px 16px 24px;}
+    .chapter-header{padding:15px 14px;}
+    .chapter-panel{padding:0 12px 20px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="mark">📡</div>
+      <div class="name">حفظيات الطبيعيات<small>سادس مهني — مراجعة نهائية</small></div>
+    </div>
+    <div class="progress-zone">
+      <div class="progress-meta"><span id="progressText">0 من 0 بطاقة</span><span id="progressPct">٪0</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="showAllBtn">👁️ <span class="label">إظهار الكل</span></button>
+      <button class="icon-btn" id="hideAllBtn">🙈 <span class="label">إخفاء الكل</span></button>
+      <button class="icon-btn" id="resetBtn">↺ <span class="label">بداية جديدة</span></button>
+    </div>
+  </div>
+  <nav class="chips" id="chipsNav"></nav>
+</header>
+
+<section class="hero">
+  <div class="radar"></div>
+  <div class="hero-inner">
+    <span class="eyebrow">⏱ وضع الاستذكار النشط — بدون قوانين ولا صيغ</span>
+    <h1>حفظ المفاهيم <span>بسرعة</span>، وبثقة.</h1>
+    <p class="lead">بطاقات تعاريف وأسئلة "علل" من كل فصول الطبيعيات. اقرأ المصطلح، جاوب بذهنك، ثم اقلب البطاقة للتأكد. علّم 🔥 يعني السؤال متكرر بأغلب سنوات الوزاري.</p>
+    <div class="howto">
+      <div class="item"><span class="num">١</span><div><b>اضغط على البطاقة</b>لقلبها ومشاهدة الإجابة الكاملة.</div></div>
+      <div class="item"><span class="num">٢</span><div><b>علّم "✓ تمت"</b>إذا كنت متأكد إنك حفظتها تماماً.</div></div>
+      <div class="item"><span class="num">٣</span><div><b>تابع الفصول 🔥</b>هي الأعلى احتمالاً للظهور بالامتحان.</div></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" id="chaptersRoot"></main>
+
+<section class="wrap">
+  <div class="priority">
+    <h2>🚨 آخر فحص سريع — لو ما تبقى وقت إلا لشي واحد</h2>
+    <p class="sub">رتّب هذي حسب الأولوية. لو خفت ما يكفي وقتك لكل البطاقات، اقرأ هذي القائمة فقط قبل لا تدخل.</p>
+    <ol>
+      <li><span class="n">01</span>عزم القصور الذاتي (مفهومه) + قوانين كبلر الثلاثة (المسارات، المساحات، التناسب)</li>
+      <li><span class="n">02</span>قانون لينز نصاً + استنتاجاته الاثنين</li>
+      <li><span class="n">03</span>أجزاء مولد التيار المتناوب والمستمر، والفرق بينهما (الجامع مقابل حلقتي الزلق)</li>
+      <li><span class="n">04</span>تعريف المحولة وأجزاؤها، وأسباب عدم وصول كفاءتها لـ100%</li>
+      <li><span class="n">05</span>حزم الطاقة الثلاث وخصائصها بالموصل / شبه الموصل / العازل</li>
+      <li><span class="n">06</span>شروط عمل الترانزستور، والفرق بين NPN و PNP</li>
+      <li><span class="n">07</span>مكونات الرادار التسعة كاملة</li>
+      <li><span class="n">08</span>خصائص شعاع الليزر الأربع + أسس عمله الثلاثة + مكوناته الثلاثة</li>
+      <li><span class="n">09</span>تصنيفات النفط الخام الثلاثة (المنشأ / الكثافة / الكبريت) + طريقتا الاستخراج</li>
+      <li><span class="n">10</span>خواص الفلزات الأربع + خواص السبائك وطرائق تحضيرها</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  هذا ملخص حفظيات فقط (بدون قوانين/مسائل) — اعتمد على دفترك للقوانين والصيغ.<br>
+  <b>بالتوفيق، إن شاء الله يجيك يوم سهل 💪</b>
+</footer>
+
+<div class="celebrate" id="celebrate">🎉 ما شاء الله! خلّصت كل البطاقات.</div>
+
+<script>
+const CHAPTERS = [
+  {
+    id:'ch1', num:'١', icon:'⚙️', accent:'#E9A23B', title:'الحركة الدائرية والدورانية',
+    groups:[{cards:[
+      {hot:1,q:'الحركة الدائرية (تعريفها)',a:'جسيم يدور حول محيط دائرة بانطلاق ثابت أو متغير، مثل حركة القمر حول الأرض، وحركة الإلكترون حول النواة في الذرة.'},
+      {hot:0,q:'التعجيل المركزي (مفهومه)',a:'المعدل الزمني لتغيّر اتجاه سرعة الجسم المتحرك حركة دائرية، يتجه نحو مركز الدائرة، ويكون عمودياً على قيمة السرعة.'},
+      {hot:1,q:'القوة المركزية (مفهومها)',a:'قوة عمودية على اتجاه السرعة اللحظية، تعمل على تغيير اتجاه السرعة، وتحوّل المسار المستقيم إلى دائري.'},
+      {hot:1,q:'قانون كبلر الأول (المسارات)',a:'تتحرك الكواكب (أو الأقمار) في مسارات بيضوية حول مركز جذبها الذي يقع عند إحدى البؤرتين. الشمس مركز جذب الكواكب، والأرض مركز جذب أقمارها الاصطناعية.'},
+      {hot:1,q:'قانون كبلر الثاني (المساحات)',a:'يمسح الخط الواصل بين مركز الجذب والكوكب (أو القمر) مساحات متساوية في أزمان متساوية.'},
+      {hot:1,q:'قانون كبلر الثالث (التناسب)',a:'يتناسب مربع الزمن الدوري لحركة الكواكب (أو القمر) طردياً مع مكعب نصف القطر الكبير لمسارها.'},
+      {hot:0,q:'الحركة الدورانية (تعريفها)',a:'حركة جسم ذو أبعاد حول محور يمر داخله، تكون منتظمة إذا ثبت محور الدوران والمعدل الزمني للحركة، مثل دوران الأرض حول محورها كل 24 ساعة.'},
+      {hot:0,q:'السرعة الزاوية (تعريفها)',a:'المعدل الزمني للإزاحة الزاوية المقطوعة، يرمز لها بـ ω، ووحدتها rad/s.'},
+      {hot:1,q:'عزم القصور الذاتي (تعريفه)',a:'المقاومة التي يبديها الجسم ضد أي تغيير في سرعته الدورانية. يعتمد على: 1) نمط توزيع الكتلة 2) شكل الجسم وكتلته.'},
+      {hot:1,q:'علل: راكب الدراجة ينحني نحو المركز عند المنحنى',a:'لزيادة القوة المركزية، وبالتالي المحافظة على المسار الدائري.'},
+      {hot:1,q:'علل: السباح يكوّر جسمه عند القفز من منصة القفز',a:'لزيادة السرعة الزاوية، لأن تكوّر الجسم يسبب نقصاً في عزم القصور الذاتي.'},
+      {hot:1,q:'علل: تصميم مخارج الطرق السريعة ومضمار سباق السيارات بشكل مائل',a:'لزيادة القوة المركزية الجاذبة، حيث يصبح رد فعل الطريق على السيارة مائلاً، ويمنع انزلاق السيارة.'}
+    ]}]
+  },
+  {
+    id:'ch3', num:'٣', icon:'⚡', accent:'#46DFC0', title:'الحث الكهرومغناطيسي',
+    groups:[{cards:[
+      {hot:1,q:'قانون فاراداي',a:'القوة الدافعة الكهربائية المحتثة المتولدة في دائرة مغلقة تتناسب طردياً مع المعدل الزمني لتغيّر الفيض المغناطيسي الذي يقطع تلك الدائرة.'},
+      {hot:0,q:'القوة الدافعة الكهربائية المحتثة (تعريفها)',a:'فرق الجهد على طرفي الموصل، الناتج من إنجاز شغل لتحريك الشحنة الكهربائية داخل الموصل.'},
+      {hot:1,q:'قانون لينز',a:'يولّد التيار المحتث في الدائرة الكهربائية المغلقة مجالاً مغناطيسياً معاكساً بتأثيره للتغير بالمجال المغناطيسي الخارجي المسبب لتولّد هذا التيار.'},
+      {hot:1,q:'استنتاجات قانون لينز',a:'1) يحقق مبدأ حفظ الطاقة. 2) يجب إنجاز شغل للتغلب على القوة المعاكسة.'},
+      {hot:0,q:'التيارات الدوامة (تعريفها)',a:'تيارات محتثة تتولد في الجسم المعدني نتيجة تغيّر الفيض المغناطيسي، اتجاهها عمودي على ذلك الفيض، وتشبه التيارات المتولدة بالماء على شكل دوائر متحدة المركز.'},
+      {hot:1,q:'التطبيقات العملية للتيارات الدوامة',a:'1) أفران صهر المعادن (أفران الحث) 2) أجهزة كشف المعادن.'},
+      {hot:1,q:'كيف نقلل الحرارة المتولدة بسبب التيارات الدوامة؟',a:'يوضع الجسم المعدني على شكل صفائح معدنية رقيقة ومعزولة بعضها عن بعض، كما في المحولات.'},
+      {hot:0,q:'المولد الكهربائي (تعريفه)',a:'جهاز يحوّل الطاقة الميكانيكية إلى طاقة كهربائية مستمرة أو متناوبة.'},
+      {hot:1,q:'أجزاء مولد التيار المتناوب',a:'1) النواة 2) المغناطيس 3) حلقتا الزلق 4) الفرشتان.'},
+      {hot:0,q:'الجامع (المبدل) — ما هو؟',a:'حلقة معدنية واحدة منشقة إلى نصفين معزولين عن بعضهما كهربائياً، كل واحد متصل بإحدى نهايتي الملف، تُستعمل لجعل التيار يحافظ على اتجاهه دون أن يتناوب.'},
+      {hot:0,q:'أجزاء مولد التيار المستمر',a:'1) مغناطيس 2) نواة 3) الجامع 4) الفرشتان.'},
+      {hot:0,q:'المحرك الكهربائي (تعريفه)',a:'جهاز يقوم بتحويل الطاقة الكهربائية إلى طاقة ميكانيكية بوجود مجال مغناطيسي.'},
+      {hot:0,q:'أجزاء المحرك الكهربائي',a:'1) مغناطيس 2) نواة 3) المبادل 4) فرشتان.'},
+      {hot:0,q:'أساس عمل المحرك الكهربائي',a:'إذا مرّ تيار في موصل موضوع بمجال مغناطيسي، يتولد مجال مغناطيسي لذلك التيار يشوّه المجال الأصلي، وهذا يسبب تولّد قوتين متوازيتين تحاولان تدوير الموصل داخل المجال.'},
+      {hot:1,q:'معامل الحث الذاتي — على ماذا يعتمد؟',a:'1) الشكل الهندسي للملف 2) مادة قلب الملف 3) طول الملف 4) مساحة اللفة الواحدة 5) عدد لفات الملف.'}
+    ]}]
+  },
+  {
+    id:'ch4', num:'٤', icon:'🔌', accent:'#9D8CFF', title:'التيار المتناوب والمحولات',
+    groups:[{cards:[
+      {hot:0,q:'التيار المتناوب (تعريفه)',a:'التيار المتغير الشدة والاتجاه بمرور الزمن، وشكل موجته جيبية مستعرضة.'},
+      {hot:0,q:'الرادة الحثية (تعريفها)',a:'المعاكسة التي يبديها المحث نحو التغيّر في التيار، تُقاس بالأوم. تعتمد على: التردد الزاوي ومعامل الحث الذاتي.'},
+      {hot:1,q:'علل: الرادة الحثية معاكسة وليست مقاومة',a:'لأنها لا تستهلك قدرة، ولا تخضع لقانون جول الحراري.'},
+      {hot:0,q:'الرادة السعوية (تعريفها)',a:'المعاكسة التي تبديها المتسعة نحو التغيّر في التيار الكهربائي، تُقاس بالأوم. تعتمد على: التردد الزاوي وسعة المتسعة.'},
+      {hot:1,q:'المحولة الكهربائية (تعريفها)',a:'جهاز من أجهزة التيار المتناوب يُستعمل لرفع أو خفض الفولطية المتناوبة.'},
+      {hot:1,q:'أساس عمل المحولة الكهربائية',a:'يعتمد على مبدأ الحث المتبادل بين ملفين متجاورين بينهما تواشج مغناطيسي تام.'},
+      {hot:1,q:'أجزاء (مكونات) المحولة الكهربائية',a:'1) النواة 2) ملفان معزولان كهربائياً عن بعضهما، ومختلفان في عدد لفاتهما.'},
+      {hot:1,q:'علل: تُصنع المحولة على شكل صفائح معزولة',a:'وذلك لتقليل خسائر التيارات الدوامة.'},
+      {hot:0,q:'المحولات الرافعة',a:'تقوم برفع الفولطية المتناوبة وخفض التيار في الملف الثانوي، عندما يكون عدد لفات الملف الثانوي أكبر من الابتدائي (كما في محطات توليد الطاقة).'},
+      {hot:0,q:'المحولات الخافضة',a:'تقوم بخفض الفولطية ورفع التيار في الملف الثانوي، عندما يكون عدد لفات الملف الثانوي أقل من الابتدائي (كما في شاحن الهاتف النقال).'},
+      {hot:1,q:'لماذا لا تصل كفاءة المحولة إلى 100%؟',a:'1) ضياع جزء من الطاقة كحرارة في أسلاك الملفين 2) ضياع جزء كحرارة تتولد في قلب المحولة 3) ضياع جزء كهسترة في مادة القلب الحديدي.'},
+      {hot:0,q:'كيف تُبرَّد المحولات ذات الطاقة العالية؟',a:'تُغمر في نوع خاص من الزيت، لأن الزيت يعمل كمشتت للحرارة المتولدة في ملفات المحولة، ويحافظ على سلامتها.'},
+      {hot:0,q:'علل: في محولات التردد العالي تُصنع النواة من مادة الفيرايت',a:'لأن مادة الفيرايت تمتاز بمقاومة عالية نسبياً، فتقل فيها خسائر الهسترة، وكذلك تمتاز بنفوذيتها المغناطيسية العالية جداً.'}
+    ]}]
+  },
+  {
+    id:'ch5', num:'٥', icon:'📡', accent:'#5AC8FA', title:'أشباه الموصلات والإلكترونيات والموجات',
+    groups:[
+      {label:'أشباه الموصلات والترانزستور', cards:[
+        {hot:0,q:'المواد الموصلة',a:'تسمح بمرور التيار الإلكتروني بسهولة وانسيابية؛ تتحرك الشحنات بحرية، مثل الفضة والذهب والنحاس والألمنيوم.'},
+        {hot:0,q:'المواد العازلة',a:'لا تسمح بمرور التيار الإلكتروني في الظروف الاعتيادية، لأن إلكترونات التكافؤ مرتبطة ارتباطاً وثيقاً مع النواة، ومقاومتها الكهربائية كبيرة.'},
+        {hot:0,q:'المواد شبه الموصلة',a:'تتحرك فيها الشحنات الكهربائية بحرية وأقل مما هو عليه بالموصلة، ومقاومتها الكهربائية تكون بين الموصل والعازل.'},
+        {hot:1,q:'حزم الطاقة — أنواعها الثلاثة',a:'1) حزمة التكافؤ 2) حزمة التوصيل 3) ثغرة الطاقة المحظورة.'},
+        {hot:1,q:'حزم الطاقة في المواد الموصلة',a:'1) تتداخل حزمة التكافؤ مع حزمة التوصيل 2) تنعدم فيها ثغرة الطاقة المحظورة 3) تقل قابلية التوصيل الكهربائي بارتفاع درجة الحرارة.'},
+        {hot:1,q:'حزم الطاقة في المواد شبه الموصلة',a:'1) حزمة التكافؤ مملوءة بإلكترونات التكافؤ 2) حزمة التوصيل خالية من الإلكترونات 3) ثغرة الطاقة المحظورة ضيقة نسبياً.'},
+        {hot:1,q:'حزم الطاقة في المواد العازلة',a:'1) حزمة التكافؤ مملوءة بإلكترونات التكافؤ 2) حزمة التوصيل خالية من الإلكترونات 3) ثغرة الطاقة المحظورة واسعة نسبياً.'},
+        {hot:1,q:'كيف نحصل على شبه موصل نوع N؟',a:'بإضافة شائبة خماسية التكافؤ، مثل الأنتيمون، إلى مادة (بلورة) السيليكون.'},
+        {hot:1,q:'كيف نحصل على شبه موصل نوع P؟',a:'بإضافة شائبة ثلاثية التكافؤ، مثل البورون، إلى بلورة السيليكون.'},
+        {hot:0,q:'الثنائي PN (تعريفه)',a:'بلورة شبه موصلة نقية (كالسيليكون أو الجرمانيوم) مطعّمة بنوعين من الشوائب، أحدهما ثلاثي التكافؤ (كالبورون) والآخر خماسي التكافؤ (كالأنتيمون). يسمى السطح الفاصل بينهما بالملتقى (المفرق).'},
+        {hot:0,q:'أنواع الانحياز للوصلة الثنائية PN',a:'1) الانحياز الأمامي 2) الانحياز العكسي (الخلفي).'},
+        {hot:1,q:'الترانزستور (تعريفه)',a:'عنصر إلكتروني فعّال مصنوع من مواد شبه موصلة كالجرمانيوم والسيليكون، وله ثلاثة أقطاب، كالصمام الثلاثي لكن بدون دائرة تسخين.'},
+        {hot:1,q:'بماذا يمتاز الترانزستور عن الصمام الإلكتروني؟',a:'1) صغر حجمه 2) يعمل على جهد كهربائي منخفض 3) قلة استهلاكه للطاقة الكهربائية 4) يمتاز بصلادته 5) طول عمره التشغيلي.'},
+        {hot:1,q:'شروط عمل الترانزستور',a:'1) يجب أن تُزوَّد الوصلة بين القاعدة والباعث بالانحياز الأمامي. 2) يجب أن تُزوَّد الوصلة بين الجامع والقاعدة بالانحياز العكسي.'},
+        {hot:1,q:'أنواع الترانزستور',a:'1) ترانزستور نوع NPN 2) ترانزستور نوع PNP.'},
+        {hot:1,q:'الفرق بين NPN و PNP',a:'NPN: وصلتان سالبتان بينهما وصلة موجبة، التيار من الباعث إلى المجمّع، حاملات الشحنة الأغلبية إلكترونات. PNP: وصلتان موجبتان بينهما وصلة سالبة، التيار من المجمّع إلى الباعث، حاملات الشحنة الأغلبية فجوات.'}
+      ]},
+      {label:'الموجات الكهرومغناطيسية والرادار', cards:[
+        {hot:1,q:'الموجات الكهرومغناطيسية (تعريفها)',a:'موجات لا تحتاج بالضرورة إلى وسط مادي لانتقالها، وتكون موجات مستعرضة، وتتولد من تذبذب الإلكترونات الحرة في الموصل (أصلها: الشحنات الكهربائية المتذبذبة).'},
+        {hot:1,q:'أنواع الموجات الكهرومغناطيسية (بالترتيب)',a:'1) أشعة كاما 2) الأشعة السينية 3) الأشعة فوق البنفسجية 4) الضوء المرئي 5) الأشعة تحت الحمراء 6) الموجات الدقيقة 7) الموجات الراديوية.'},
+        {hot:0,q:'الموجات الأرضية',a:'موجات تنتقل فوق سطح الأرض مباشرة، لكنها بسبب انتشارها بخطوط مستقيمة تكون غير قادرة على تأمين الاتصالات إلا لمسافات قصيرة نسبياً، نتيجة لتحدّب الأرض.'},
+        {hot:0,q:'الموجات السماوية',a:'موجات تنتقل فوق سطح الأرض بصورة غير مباشرة، تستطيع تأمين الاتصالات بين مكانين بعيدين، وتعتمد على طبقة الأيونوسفير في الغلاف الجوي.'},
+        {hot:1,q:'الرادار (تعريفه)',a:'نظام إلكتروني دقيق وكفوء يُستخدم لكشف أهداف متحركة وثابتة، وتحديد مواقعها واتجاهها.'},
+        {hot:0,q:'أساس (مبدأ) عمل الرادار',a:'يعتمد على ظاهرة الاهتزاز الكهربائي والحصول على الصدى الكهرومغناطيسي. يُرسل موجات رادارية باتجاه الهدف، ويستقبل المنعكس منها ليحدد المدى والاتجاه والارتفاع.'},
+        {hot:1,q:'أجزاء (مكونات) الرادار',a:'1) المذبذب 2) المضمن 3) المرسل 4) مفتاح الإرسال والاستقبال 5) الهوائي 6) المستقبل 7) معالج الإشارة 8) العارض 9) المؤقت.'},
+        {hot:1,q:'أهم تطبيقات واستعمالات الرادار',a:'1) الملاحة الجوية 2) الملاحة البحرية 3) رسم الخرائط 4) الدفاعات الجوية بالقوات المسلحة 5) المراقبة الفضائية.'}
+      ]}
+    ]
+  },
+  {
+    id:'ch6', num:'٦', icon:'🔬', accent:'#FF5C97', title:'الليزر والبلازما',
+    groups:[{cards:[
+      {hot:1,q:'الليزر (تعريفه)',a:'تضخيم الضوء بوساطة الانبعاث المحفز للإشعاع.'},
+      {hot:0,q:'الميزر (تعريفه)',a:'تضخيم الموجات الدقيقة بوساطة الانبعاث المحفز للإشعاع.'},
+      {hot:1,q:'خصائص (مميزات) شعاع الليزر',a:'1) أحادي الطول الموجي (أحادي اللون) 2) الاتجاهية 3) التشاكه 4) السطوع.'},
+      {hot:1,q:'أسس عمل الليزر',a:'1) الامتصاص المحتث 2) الانبعاث التلقائي 3) الانبعاث المحفز.'},
+      {hot:0,q:'الامتصاص المحتث (تعريفه)',a:'انتقال الذرة من مستوى طاقة واطئ إلى مستوى طاقة متهيج، بامتصاص فوتون طاقته تساوي فرق الطاقة بين هذين المستويين.'},
+      {hot:1,q:'مكونات (أجزاء) جهاز الليزر الرئيسية',a:'1) الوسط الفعّال 2) المرنان 3) تقنية الضخ.'},
+      {hot:0,q:'المرنان (تعريفه)',a:'وعاء ذو تصميم مناسب يتكوّن من مرآتين، توضع المادة الفعالة بينهما، وتُصمم المرآتان متقابلتين، إحداهما عاكسة كلياً للضوء والثانية عاكسة جزئياً.'},
+      {hot:0,q:'أنواع تقنية الضخ لتوليد الليزر',a:'1) تقنية الضخ الضوئي 2) تقنية الضخ الكهربائي 3) تقنية الضخ الكيميائي.'},
+      {hot:0,q:'أهم أنواع الليزرات',a:'1) ليزر الحالة الصلبة 2) ليزر الحالة الغازية 3) ليزر الأكسامير 4) ليزر الحالة السائلة 5) ليزر أشباه الموصلات 6) الليزر الكيميائي.'},
+      {hot:1,q:'لماذا يُفضّل نظام الأربعة مستويات على نظام الثلاثة مستويات في الليزر؟',a:'لأن منظومة الأربعة مستويات تتطلب طاقة ضخ أقل لتحقيق التوزيع المعكوس، مقارنة بمنظومة الثلاثة مستويات.'},
+      {hot:0,q:'علل: لا يتحلل ضوء الليزر عند تمريره خلال موشور زجاجي',a:'لأن الليزر أحادي الطول الموجي (أحادي اللون).'},
+      {hot:0,q:'تطبيقات واستعمالات الليزر',a:'1) التطبيقات الصناعية 2) التطبيقات الطبية 3) مجال العلوم النووية 4) الاتصالات الليزرية 5) قياس تلوث البيئة 6) التطبيقات التجارية.'},
+      {hot:1,q:'البلازما (تعريفها)',a:'الحالة الرابعة للمادة، ذات صفات مقاربة للحالة الغازية، توصف بأنها غاز متأين يحتوي على أعداد متساوية من الأيونات الموجبة والإلكترونات السالبة الحرة غير المرتبطة بذرة أو جزيء.'},
+      {hot:1,q:'أهم تطبيقات البلازما',a:'1) تصنيع شاشات العرض التلفزيونية 2) المصابيح 3) الطلاء 4) معالجة النفايات المنزلية والصناعية 5) التطبيقات الطبية.'}
+    ]}]
+  },
+  {
+    id:'ch7', num:'٧', icon:'🛢️', accent:'#C98A4B', title:'البترول',
+    groups:[{cards:[
+      {hot:0,q:'البترول (النفط الخام) — تعريفه',a:'سائل كثيف قابل للاشتعال، بنّي غامق أو مخضر، يوجد في الطبقة العليا من القشرة الأرضية، ويتكون من خليط معقد من الهيدروكربونات، وخاصة سلسلة الألكانات.'},
+      {hot:1,q:'تصنيف النفط الخام حسب المنشأ',a:'1) خام برنت 2) خام أوبك 3) خام غرب تكساس.'},
+      {hot:1,q:'تصنيف النفط الخام حسب الكثافة',a:'1) نفط ثقيل 2) نفط خفيف.'},
+      {hot:1,q:'تصنيف النفط الخام حسب نسبة الكبريت',a:'1) بترول حلو 2) بترول مر.'},
+      {hot:0,q:'لماذا البترول الحلو أكثر طلباً في الأسواق العالمية؟',a:'لأنه يحتوي على نسبة منخفضة من الكبريت.'},
+      {hot:1,q:'لماذا النفط الخفيف أكثر طلباً وأغلى سعراً؟',a:'بسبب إمكانية الحصول على كميات كبيرة من المشتقات البترولية منه، وبالذات الكازولين، الذي يُعد المشتق البترولي الأكثر طلباً في العالم.'},
+      {hot:0,q:'الفرق بين النفط الثقيل والخفيف',a:'الثقيل: نسبة عالية من الهيدروكاربونات الثقيلة وكميات قليلة من المشتقات. الخفيف: نسبة منخفضة من الهيدروكاربونات الثقيلة وكميات كبيرة من المشتقات.'},
+      {hot:1,q:'طرائق استخراج النفط الخام',a:'1) الحفر بالدق: طريقة قديمة، حفر ثقب بالأرض بدقّ متواصل بأداة ثقيلة حادة الطرف. 2) طريقة الحفر الرحوي: طريقة حديثة، تتم بآلة (الحفّارة) تشق طريقها بحركة دوران طاحنة إلى أعماق متزايدة.'},
+      {hot:1,q:'لماذا يُعد الغاز الطبيعي وقوداً جيداً؟',a:'1) عند احتراقه يعطي كاربوناً أقل (25%) من البترول المحترق 2) لا يبعث أي كبريت إلى الهواء 3) ينتج غاز CO₂ وبخار الماء فقط عند احتراقه.'},
+      {hot:0,q:'ما المكون الرئيسي للغاز الطبيعي وأين يتواجد؟',a:'المكون الرئيسي هو غاز الميثان، حيث يكوّن 90% من الغاز الطبيعي، ويتواجد في جيوب تحت الأرض فوق البترول (النفط الخام).'},
+      {hot:0,q:'علل: يُعتبر البترول وقوداً أحفورياً',a:'لأنه تكوّن منذ ملايين السنين، وهو من مصادر الطاقة غير المتجددة.'},
+      {hot:1,q:'أنواع الوقود الأحفوري',a:'1) البترول 2) الفحم 3) الغاز الطبيعي.'},
+      {hot:1,q:'تكرير النفط (تعريفه)',a:'عملية فصل مكونات النفط إلى المركبات التي يتكون منها، وتتم بتسخين النفط الخام أسفل البرج بمعزل عن الهواء، فيتبخر ويتجزأ إلى مقطعات.'},
+      {hot:1,q:'التكسير الحراري (تعريفه)',a:'عملية تحويل الزيوت الثقيلة (المكوّنة من جزيئات ضخمة) إلى مشتقات خفيفة وأكثر فائدة، مثل الكازولين والمواد الأولية لصناعة البلاستك، وتتم بالتسخين.'},
+      {hot:1,q:'نواتج التكرير الأكثر فائدة',a:'1) البنزين 2) الديزل 3) زيوت التشحيم 4) القار 5) النفط.'}
+    ]}]
+  },
+  {
+    id:'ch8', num:'٨', icon:'⚒️', accent:'#9FB4C7', title:'الفلزات والسبائك',
+    groups:[{cards:[
+      {hot:0,q:'الفلزات (تعريفها)',a:'عناصر كيميائية تميل إلى فقدان الإلكترونات أثناء التفاعل الكيميائي، وتكوّن أيونات موجبة تسمى كاتيونات، تحمل شحنة موجبة تساوي عدد الإلكترونات التي تفقدها.'},
+      {hot:1,q:'الخواص التي تجعل الفلزات مهمة في الصناعة',a:'1) كثافة مرتفعة ودرجة انصهار عالية 2) قابلية الطرق والسحب 3) قابلية التوصيل الحراري 4) قابلية التوصيل الكهربائي.'},
+      {hot:0,q:'طرائق استخراج واستخلاص الفلزات من خاماتها',a:'1) تفاعلات الاستبدال (الإحلال) 2) تفاعلات التأكسد والاختزال.'},
+      {hot:0,q:'البوكسايت (تعريفه)',a:'الخام الرئيسي لاستخلاص الألمنيوم، يجب تنقيته أولاً قبل استخلاص الألمنيوم بالتحليل الكهربائي، حيث يُنقّى بعد تعدينه وإذابته في هيدروكسيد الصوديوم.'},
+      {hot:0,q:'السبيكة (تعريفها)',a:'خليط متكوّن من فلز وعنصر آخر واحد على الأقل، قد يكون فلزاً أو لا فلزاً (مثل الكربون والسيليكون)، مثل سبيكة البرونز.'},
+      {hot:1,q:'أنواع السبائك حسب عدد الأطوار',a:'1) سبائك الطور الواحد 2) السبائك المتعددة الأطوار.'},
+      {hot:1,q:'خصائص ومميزات السبائك',a:'1) أقوى وأصلب (أصلد) من الفلزات المكوّنة لها 2) القليل منها جيد التوصيل للكهرباء 3) درجات انصهار ذراتها أقل من الفلزات النقية 4) معظمها أقل قابلية للتشكل (إلا السبائك الفائقة اللدونة).'},
+      {hot:1,q:'طرائق صنع (تحضير) السبائك',a:'1) الطريقة المباشرة: مزج منصهرات الفلزات معاً مباشرة فتتصلب وتكوّن السبيكة. 2) الطريقة غير المباشرة: مرحلة واحدة (صهر الفلز الأساس أولاً ثم إضافة الباقي) أو مرحلتين (سبيكة أولية ثم إضافة منصهر آخر للنسب النهائية).'},
+      {hot:1,q:'تطبيقات (استعمالات) السبائك',a:'1) صمامات دائرة التبريد وأنظمة كشف الحرائق 2) مجال الطب (حشوات وجسور الأسنان) 3) هياكل الطائرات 4) دعامات الأبنية وهياكل الجسور 5) الأدوات المطبخية ومحطات توليد الكهرباء.'},
+      {hot:0,q:'أمثلة على أفضل أنواع السبائك الشائعة',a:'1) سبائك الحديد مثل الفولاذ 2) سبائك النحاس والنيكل أو النحاس والقصدير والكوبلت 3) سبيكة الرصاص مع القصدير 4) سبيكة الألمنيوم والنحاس والمنغنيز والمغنيسيوم.'},
+      {hot:0,q:'بعض أنواع السبائك المستعملة بالبيئة العراقية',a:'1) سبائك النحاس والفضة لصنع النقود 2) سبيكة الرصاص لصناعة اللحام 3) سبيكة الفولاذ المقاوم للصدأ في محطات توليد الطاقة والصناعة النفطية.'}
+    ]}]
+  }
+];
+
+const root = document.getElementById('chaptersRoot');
+const chipsNav = document.getElementById('chipsNav');
+
+function flatCards(ch){ return ch.groups.flatMap(g=>g.cards); }
+
+CHAPTERS.forEach(ch=>{
+  const total = flatCards(ch).length;
+  const hotCount = flatCards(ch).filter(c=>c.hot).length;
+
+  // chip
+  const chip = document.createElement('button');
+  chip.className='chip';
+  chip.style.setProperty('--chip-accent', ch.accent);
+  chip.innerHTML = `<span class="dot"></span>${ch.icon} ${ch.title.split(' ').slice(0,2).join(' ')}`;
+  chip.addEventListener('click', ()=>{
+    const section = document.getElementById(ch.id);
+    const btn = section.querySelector('.chapter-header');
+    if(btn.getAttribute('aria-expanded')==='false') btn.click();
+    section.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  chipsNav.appendChild(chip);
+
+  // section
+  const section = document.createElement('section');
+  section.className='chapter'; section.id=ch.id;
+  section.style.setProperty('--accent', ch.accent);
+
+  const header = document.createElement('button');
+  header.className='chapter-header';
+  header.setAttribute('aria-expanded','false');
+  header.innerHTML = `
+    <span class="ch-badge">${ch.num}</span>
+    <span class="ch-icon">${ch.icon}</span>
+    <span class="ch-titles">
+      <span class="t">${ch.title}</span>
+      <span class="m"><span>${total} بطاقة</span>${hotCount?`<span class="hot-tag">🔥 ${hotCount} عالي التكرار</span>`:''}</span>
+    </span>
+    <span class="ch-progress-pill">0/${total}</span>
+    <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  `;
+
+  const panel = document.createElement('div');
+  panel.className='chapter-panel'; panel.hidden=true;
+
+  ch.groups.forEach(group=>{
+    if(group.label){
+      const gl = document.createElement('div');
+      gl.className='group-label'; gl.textContent = group.label;
+      panel.appendChild(gl);
+    }
+    const grid = document.createElement('div');
+    grid.className='cards-grid';
+    group.cards.forEach(card=>{
+      const cardEl = document.createElement('div');
+      cardEl.className='flip-card';
+      cardEl.tabIndex=0; cardEl.setAttribute('role','button');
+      cardEl.setAttribute('aria-pressed','false');
+      cardEl.setAttribute('aria-label', `بطاقة: ${card.q} — اضغط لإظهار الإجابة`);
+      cardEl.innerHTML = `
+        <div class="flip-card-inner">
+          <div class="face front">
+            <span class="label">${card.hot?'<span class="hot-badge">🔥 متكرر</span>':'سؤال / مصطلح'}</span>
+            <p class="txt">${card.q}</p>
+            <span class="hint">↻ اضغط للإجابة</span>
+          </div>
+          <div class="face back">
+            <span class="label">الإجابة</span>
+            <p class="txt">${card.a}</p>
+            <button class="mark-done">✓ تمت</button>
+          </div>
+        </div>`;
+      cardEl.addEventListener('click', (e)=>{
+        if(e.target.closest('.mark-done')) return;
+        toggleFlip(cardEl);
+      });
+      cardEl.addEventListener('keydown', (e)=>{
+        if((e.key==='Enter'||e.key===' ') && !e.target.closest('.mark-done')){
+          e.preventDefault(); toggleFlip(cardEl);
+        }
+      });
+      cardEl.querySelector('.mark-done').addEventListener('click', (e)=>{
+        e.stopPropagation();
+        cardEl.classList.toggle('done');
+        updateProgress();
+        updateChapterProgress(section);
+      });
+      grid.appendChild(cardEl);
+    });
+    panel.appendChild(grid);
+  });
+
+  header.addEventListener('click', ()=>{
+    const open = header.getAttribute('aria-expanded')==='true';
+    header.setAttribute('aria-expanded', String(!open));
+    panel.hidden = open;
+  });
+
+  section.appendChild(header);
+  section.appendChild(panel);
+  root.appendChild(section);
+});
+
+function toggleFlip(cardEl){
+  const flipped = cardEl.classList.toggle('flipped');
+  cardEl.setAttribute('aria-pressed', String(flipped));
+}
+
+function updateProgress(){
+  const all = document.querySelectorAll('.flip-card');
+  const done = document.querySelectorAll('.flip-card.done');
+  const pct = all.length? Math.round(done.length/all.length*100) : 0;
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressText').textContent = `${done.length} من ${all.length} بطاقة`;
+  document.getElementById('progressPct').textContent = `٪${pct}`;
+  const cel = document.getElementById('celebrate');
+  cel.style.display = (pct===100 && all.length>0) ? 'block' : 'none';
+}
+
+function updateChapterProgress(section){
+  const cards = section.querySelectorAll('.flip-card');
+  const done = section.querySelectorAll('.flip-card.done');
+  section.querySelector('.ch-progress-pill').textContent = `${done.length}/${cards.length}`;
+}
+
+document.getElementById('showAllBtn').addEventListener('click', ()=>{
+  document.querySelectorAll('.chapter-panel').forEach(p=>p.hidden=false);
+  document.querySelectorAll('.chapter-header').forEach(h=>h.setAttribute('aria-expanded','true'));
+  document.querySelectorAll('.flip-card').forEach(c=>{c.classList.add('flipped'); c.setAttribute('aria-pressed','true');});
+});
+document.getElementById('hideAllBtn').addEventListener('click', ()=>{
+  document.querySelectorAll('.flip-card').forEach(c=>{c.classList.remove('flipped'); c.setAttribute('aria-pressed','false');});
+});
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  document.querySelectorAll('.flip-card').forEach(c=>{c.classList.remove('flipped','done'); c.setAttribute('aria-pressed','false');});
+  document.querySelectorAll('.chapter-panel').forEach((p,i)=>{p.hidden = i!==0;});
+  document.querySelectorAll('.chapter-header').forEach((h,i)=>h.setAttribute('aria-expanded', i===0?'true':'false'));
+  CHAPTERS.forEach(ch=>updateChapterProgress(document.getElementById(ch.id)));
+  updateProgress();
+});
+
+// افتح الفصل الأول تلقائياً وحدّث العدادات
+document.querySelectorAll('.chapter-header')[0]?.click();
+CHAPTERS.forEach(ch=>updateChapterProgress(document.getElementById(ch.id)));
+updateProgress();
+</script>
+</body>
+</html>
